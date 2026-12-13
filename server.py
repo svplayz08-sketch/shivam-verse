@@ -360,7 +360,7 @@ class ShivamVerseHandler(BaseHTTPRequestHandler):
 def main() -> None:
     load_dotenv(BASE_DIR / ".env")
     port = int(os.environ.get("PORT", "5500"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), ShivamVerseHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), ShivamVerseHandler)
     print(f"SHIVAM VERSE server listening on http://localhost:{port}")
     server.serve_forever()
 
