@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIVAM VERSE — Cinematic Video Editing &amp; Post-Production Studio</title>
+  <meta
+    name="description"
+    content="Turning raw footage into cinematic experiences. SHIVAM VERSE is a creative video editing, color grading, and visual storytelling studio."
+  />
+  <meta name="theme-color" content="#080808" />
+
+  <!-- Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Timecodes & Tech Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Subtle 35mm Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop Pointer Devices) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- ======================== FLOATING NAVBAR ======================== -->
+  <header class="navbar-wrap" id="navbarWrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="SHIVAM VERSE Home">
+        <img
+          src="assets/shivam-verse-logo.png.png"
+          alt="SHIVAM VERSE Official Logo"
+          class="navbar-logo-img"
+        />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-lets-talk magnetic">
+          <span>Let's Talk</span>
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-meta">MENU // SHIVAM VERSE</div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link"><span>01</span> Home</a></li>
+        <li><a href="#showreel" class="mobile-nav-link"><span>02</span> Showreel</a></li>
+        <li><a href="#work" class="mobile-nav-link"><span>03</span> Work</a></li>
+        <li><a href="#services" class="mobile-nav-link"><span>04</span> Services</a></li>
+        <li><a href="#about" class="mobile-nav-link"><span>05</span> About</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="#contact" class="btn-primary mobile-cta">Let's Talk</a>
+        <p class="mobile-status"><span class="status-dot"></span> AVAILABLE FOR PROJECTS</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="hero" id="home">
+      <!-- Interactive Cinematic Atmospheric Background -->
+      <div class="hero-bg" aria-hidden="true">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-orb hero-orb-gold"></div>
+        <div class="hero-grid-lines"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <!-- Subtle Anamorphic Viewfinder Reticles -->
+      <div class="viewfinder-hud" aria-hidden="true">
+        <div class="vf-corner vf-tl"></div>
+        <div class="vf-corner vf-tr"></div>
+        <div class="vf-corner vf-bl"></div>
+        <div class="vf-corner vf-br"></div>
+        <div class="vf-telemetry vf-left">
+          <span class="rec-dot"></span>
+          <span>REC // 24.000 FPS</span>
+        </div>
+        <div class="vf-telemetry vf-right">
+          <span id="heroTimecode">00:00:00:00</span>
+          <span class="vf-divider">|</span>
+          <span>2.39:1 ANAMORPHIC</span>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-welcome-grid">
+          <div class="hero-welcome-left">
+            <div class="availability-badge reveal-hero">
+              <span class="badge-pulse" aria-hidden="true">
+                <span class="badge-pulse-ring"></span>
+                <span class="badge-pulse-core"></span>
+              </span>
+              <span class="badge-text">AVAILABLE FOR PROJECTS</span>
+            </div>
+
+            <h1 class="hero-title reveal-hero">
+              <span class="hero-line">WELCOME TO</span>
+              <span class="hero-line">
+                <span class="gold-purple-highlight">SHIVAM VERSE</span>
+              </span>
+            </h1>
+
+            <p class="hero-subtitle reveal-hero">
+              Where creativity meets storytelling. Transforming ideas into extraordinary visual
+              experiences.
+            </p>
+
+            <div class="hero-actions reveal-hero">
+              <a href="#work" class="btn-primary magnetic">
+                <span>EXPLORE MY WORK</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn-secondary magnetic">
+                <span>LET'S COLLABORATE</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-welcome-right reveal-hero">
+            <div class="hero-logo-stage">
+              <div class="hero-logo-glow-gold" aria-hidden="true"></div>
+              <div class="hero-logo-glow-purple" aria-hidden="true"></div>
+              <img
+                src="assets/shivam-verse-logo.png.png"
+                alt="SHIVAM VERSE — Edit, Create, Inspire Official Studio Logo"
+                class="hero-official-logo"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll & Studio Discipline Strip -->
+      <div class="hero-bottom">
+        <a href="#showreel" class="scroll-cue" aria-label="Scroll to Showreel">
+          <span class="scroll-cue-line"></span>
+          <span class="scroll-cue-text">SCROLL TO WATCH REEL</span>
+        </a>
+        <div class="hero-disciplines" aria-hidden="true">
+          <span>DIRECTING</span>
+          <span>/</span>
+          <span>EDITORIAL</span>
+          <span>/</span>
+          <span>COLOR GRADING</span>
+          <span>/</span>
+          <span>SOUND DESIGN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SHOWREEL SECTION ======================== -->
+    <section class="section showreel-section" id="showreel">
+      <div class="container">
+        <div class="section-header showreel-header reveal-up">
+          <div class="showreel-heading-glow" aria-hidden="true"></div>
+
+          <div class="showreel-eyebrow-row">
+            <div class="section-eyebrow">
+              <span class="eyebrow-index">01</span>
+              <span class="eyebrow-line"></span>
+              <span class="eyebrow-text">SHIVAM VERMA // VIDEO EDITOR</span>
+            </div>
+
+            <span class="editor-role-badge">
+              <span class="role-badge-dot" aria-hidden="true"></span>
+              <span>CREATIVE VIDEO EDITOR</span>
+            </span>
+          </div>
+
+          <h2 class="section-title">
+            A <span class="gold-purple-highlight">GLIMPSE</span> OF MY <span class="gradient-highlight">CREATIVITY</span>
+          </h2>
+          <p class="section-desc">
+            Ninety seconds of rhythm, tension, light, and precision—distilled from commercials,
+            music videos, and brand films crafted frame by frame.
+          </p>
+        </div>
+
+        <!-- Large Cinematic YouTube Showreel Showcase -->
+        <div class="showreel-frame-wrap reveal-up">
+          <div class="showreel-ambient-glow" aria-hidden="true"></div>
+
+          <div class="showreel-player showreel-youtube-container" id="showreelPlayer">
+            <iframe
+              class="showreel-iframe"
+              src="https://www.youtube.com/embed/NP2kIRrOXe4?rel=0&modestbranding=1&controls=1"
+              title="SHIVAM VERSE — A Glimpse of My Creativity"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <!-- Below-Player Strip -->
+          <div class="showreel-meta-bar">
+            <div class="meta-item">
+              <span class="meta-label">PIPELINE</span>
+              <span class="meta-value">ACEScct 16-Bit RAW</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">DELIVERY</span>
+              <span class="meta-value">4K DCI / 2.39:1</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">SUITE</span>
+              <span class="meta-value">Resolve &bull; Premiere &bull; AE</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">TURNAROUND</span>
+              <span class="meta-value">Studio-Grade Precision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CREATORS I'VE WORKED WITH ======================== -->
+    <section class="section creators-section" id="creators">
+      <div class="container">
+        <div class="creators-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-index">02</span>
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">COLLABORATIONS</span>
+          </div>
+          <h2 class="section-title">
+            CREATORS I'VE <span class="gold-purple-highlight">WORKED WITH</span>
+          </h2>
+          <p class="section-desc">
+            Building stories and creating content alongside amazing creators.
+          </p>
+        </div>
+
+        <div class="creators-grid">
+          <!-- 1. Mohit Gaming World -->
+          <a
+            href="https://www.youtube.com/@MohiTGaminGWorlD20"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-card reveal-up"
+            style="--delay: 0.05s"
+            aria-label="Mohit Gaming World YouTube Channel (opens in a new tab)"
+          >
+            <div class="creator-card-inner">
+              <div class="creator-avatar-ring">
+                <img
+                  src="https://yt3.googleusercontent.com/4uqhhJbpXJJ9xT_s4hsbyYgJXurMj9dDICxykIEn5MN-KzXWrDeYEqaYHbwVGKpKuUUimbeQ2w=s900-c-k-c0x00ffffff-no-rj"
+                  alt="Mohit Gaming World YouTube profile picture"
+                  class="creator-avatar"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <span class="creator-avatar-fallback" aria-hidden="true">MG</span>
+              </div>
+
+              <h3 class="creator-name">Mohit Gaming World</h3>
+
+              <div class="creator-yt-pill">
+                <svg class="yt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                </svg>
+                <span>YouTube</span>
+                <svg class="creator-ext" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2. Mohit Plays -->
+          <a
+            href="https://www.youtube.com/@MohitPlays18"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-card reveal-up"
+            style="--delay: 0.12s"
+            aria-label="Mohit Plays YouTube Channel (opens in a new tab)"
+          >
+            <div class="creator-card-inner">
+              <div class="creator-avatar-ring">
+                <img
+                  src="https://yt3.googleusercontent.com/vtESSaNYkgESCy6NsU9woI_wRJXpNoZ6UzqeJ01FoYxgB8fAv3oBIFXzw0gJ8XEJ7AurmCmB=s900-c-k-c0x00ffffff-no-rj"
+                  alt="Mohit Plays YouTube profile picture"
+                  class="creator-avatar"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <span class="creator-avatar-fallback" aria-hidden="true">MP</span>
+              </div>
+
+              <h3 class="creator-name">Mohit Plays</h3>
+
+              <div class="creator-yt-pill">
+                <svg class="yt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                </svg>
+                <span>YouTube</span>
+                <svg class="creator-ext" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3. Mott Gamerz -->
+          <a
+            href="https://www.youtube.com/@MottGamerz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-card reveal-up"
+            style="--delay: 0.19s"
+            aria-label="Mott Gamerz YouTube Channel (opens in a new tab)"
+          >
+            <div class="creator-card-inner">
+              <div class="creator-avatar-ring">
+                <img
+                  src="https://yt3.googleusercontent.com/qGrgNnPCkAyqd-b0DR6CjeoBaH-MNrLELm9Gt4Zqbnoz2_4PwBZLWxteqhL5lTkcykxwSzFifw=s900-c-k-c0x00ffffff-no-rj"
+                  alt="Mott Gamerz YouTube profile picture"
+                  class="creator-avatar"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <span class="creator-avatar-fallback" aria-hidden="true">MG</span>
+              </div>
+
+              <h3 class="creator-name">Mott Gamerz</h3>
+
+              <div class="creator-yt-pill">
+                <svg class="yt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                </svg>
+                <span>YouTube</span>
+                <svg class="creator-ext" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4. Joystatic Gaming -->
+          <a
+            href="https://www.youtube.com/@joystaticgaming"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-card reveal-up"
+            style="--delay: 0.26s"
+            aria-label="Joystatic Gaming YouTube Channel (opens in a new tab)"
+          >
+            <div class="creator-card-inner">
+              <div class="creator-avatar-ring">
+                <img
+                  src="https://yt3.googleusercontent.com/fqPIoGr7sn08jrFgx-ybrG1iYECudNIB2Ed4yc3Vtcuc0c_7AX8li-2YlNWxmvaQrxcNDFxuQNI=s900-c-k-c0x00ffffff-no-rj"
+                  alt="Joystatic Gaming YouTube profile picture"
+                  class="creator-avatar"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <span class="creator-avatar-fallback" aria-hidden="true">JG</span>
+              </div>
+
+              <h3 class="creator-name">Joystatic Gaming</h3>
+
+              <div class="creator-yt-pill">
+                <svg class="yt-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                </svg>
+                <span>YouTube</span>
+                <svg class="creator-ext" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <p class="creators-footnote reveal-up">
+          <span class="footnote-line" aria-hidden="true"></span>
+          <span>GOOD CONTENT IS NEVER CREATED ALONE.</span>
+          <span class="footnote-line" aria-hidden="true"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== SELECTED WORK SECTION ======================== -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="work-header reveal-up">
+          <div>
+            <div class="section-eyebrow">
+              <span class="eyebrow-index">02</span>
+              <span class="eyebrow-line"></span>
+              <span class="eyebrow-text">SELECTED ARCHIVE</span>
+            </div>
+            <h2 class="section-title">
+              FEATURED <span class="gradient-highlight">PRODUCTIONS</span>
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (3)</button>
+            <button class="filter-btn" data-filter="featured" role="tab" aria-selected="false">Featured</button>
+            <button class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+            <button class="filter-btn" data-filter="creative" role="tab" aria-selected="false">Creative Cut</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <!-- Video Project 1: Shivan Verse 1.mp4 -->
+          <article class="project-card project-card-wide reveal-up" data-category="featured" data-project="shivan-verse-1" data-cursor="PLAY VIDEO">
+            <div class="project-media">
+              <video
+                class="project-video-thumb"
+                src="assets/Shivan%20Verse%201.mp4"
+                muted
+                playsinline
+                loop
+                preload="metadata"
+                aria-label="Shivan Verse 1 video thumbnail"
+              ></video>
+              <div class="project-scrim"></div>
+              <div class="project-timecode" data-meta-badge>MP4 // ORIGINAL CUT</div>
+              <button class="card-play-btn magnetic" type="button" aria-label="Play Shivan Verse 1">
+                <span class="card-play-ring"></span>
+                <span class="card-play-core">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="8,5.5 19,12 8,18.5"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="project-scrub-bar"><span></span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tags">
+                <span>FEATURED CUT</span>
+                <span>&bull;</span>
+                <span>SHIVAN VERSE 1</span>
+                <span>&bull;</span>
+                <span>MP4 MASTER</span>
+              </div>
+              <div class="project-row">
+                <div>
+                  <h3 class="project-title">SHIVAN VERSE 1</h3>
+                  <p class="project-client">Signature Studio Edit &bull; Original MP4 Upload</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Project 2: Shivam Verse 2.mp4 -->
+          <article class="project-card reveal-up" data-category="commercial" data-project="shivam-verse-2" data-cursor="PLAY VIDEO">
+            <div class="project-media">
+              <video
+                class="project-video-thumb"
+                src="assets/Shivam%20Verse%202.mp4"
+                muted
+                playsinline
+                loop
+                preload="metadata"
+                aria-label="Shivam Verse 2 video thumbnail"
+              ></video>
+              <div class="project-scrim"></div>
+              <div class="project-timecode" data-meta-badge>MP4 // ORIGINAL CUT</div>
+              <button class="card-play-btn magnetic" type="button" aria-label="Play Shivam Verse 2">
+                <span class="card-play-ring"></span>
+                <span class="card-play-core">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="8,5.5 19,12 8,18.5"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="project-scrub-bar"><span></span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tags">
+                <span>COMMERCIAL EDIT</span>
+                <span>&bull;</span>
+                <span>COLOR &amp; SOUND</span>
+              </div>
+              <div class="project-row">
+                <div>
+                  <h3 class="project-title">SHIVAM VERSE 2</h3>
+                  <p class="project-client">High-Impact Visual Production &bull; Original MP4 Upload</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Project 3: Shivam Verse 3.mp4 -->
+          <article class="project-card reveal-up" data-category="creative" data-project="shivam-verse-3" data-cursor="PLAY VIDEO">
+            <div class="project-media">
+              <video
+                class="project-video-thumb"
+                src="assets/Shivam%20Verse%203.mp4"
+                muted
+                playsinline
+                loop
+                preload="metadata"
+                aria-label="Shivam Verse 3 video thumbnail"
+              ></video>
+              <div class="project-scrim"></div>
+              <div class="project-timecode" data-meta-badge>MP4 // ORIGINAL CUT</div>
+              <button class="card-play-btn magnetic" type="button" aria-label="Play Shivam Verse 3">
+                <span class="card-play-ring"></span>
+                <span class="card-play-core">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="8,5.5 19,12 8,18.5"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="project-scrub-bar"><span></span></div>
+            </div>
+            <div class="project-info">
+              <div class="project-tags">
+                <span>CREATIVE CUT</span>
+                <span>&bull;</span>
+                <span>VISUAL STORYTELLING</span>
+              </div>
+              <div class="project-row">
+                <div>
+                  <h3 class="project-title">SHIVAM VERSE 3</h3>
+                  <p class="project-client">Director's Timeline &bull; Original MP4 Upload</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SERVICES / CRAFT SECTION ======================== -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-index">03</span>
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">POST-PRODUCTION CRAFT</span>
+          </div>
+          <h2 class="section-title">
+            PRECISION IN EVERY <span class="gradient-highlight">FRAME</span>
+          </h2>
+          <p class="section-desc">
+            From first assembly to final theatrical master, every project is engineered for
+            emotional resonance, pacing clarity, and unmistakable visual identity.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal-up">
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <span class="service-tag">NARRATIVE &amp; PACE</span>
+            </div>
+            <h3 class="service-title">Cinematic Video Editing</h3>
+            <p class="service-desc">
+              Story-first offline and online editorial for commercials, brand films, and music videos.
+              Rhythmic cutting, seamless match-cuts, and audience retention engineering.
+            </p>
+            <ul class="service-list">
+              <li>Commercials &amp; Launch Films</li>
+              <li>Music Videos &amp; Live Sessions</li>
+              <li>High-Retention Creator Documentaries</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal-up">
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <span class="service-tag">LOOK DEVELOPMENT</span>
+            </div>
+            <h3 class="service-title">Color Grading &amp; Finishing</h3>
+            <p class="service-desc">
+              DaVinci Resolve ACES color pipelines, 35mm film emulation, halation, and custom show LUTs
+              that elevate digital footage into cinema-grade imagery.
+            </p>
+            <ul class="service-list">
+              <li>ACEScct Color Management</li>
+              <li>Film Emulation &amp; Grain Profiles</li>
+              <li>HDR &amp; Rec.709 Deliverables</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal-up">
+            <div class="service-top">
+              <span class="service-num">03</span>
+              <span class="service-tag">MOTION &amp; COMPOSITING</span>
+            </div>
+            <h3 class="service-title">Motion Design &amp; VFX</h3>
+            <p class="service-desc">
+              Kinetic typography, HUD graphics, invisible cleanup, speed-ramp transitions,
+              and 3D title sequences integrated natively into live-action plates.
+            </p>
+            <ul class="service-list">
+              <li>3D Camera Tracking &amp; Cleanup</li>
+              <li>Bespoke Title &amp; Brand Systems</li>
+              <li>Optical Transitions &amp; Speed Ramps</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal-up">
+            <div class="service-top">
+              <span class="service-num">04</span>
+              <span class="service-tag">SONIC ARCHITECTURE</span>
+            </div>
+            <h3 class="service-title">Sound Design &amp; Mix</h3>
+            <p class="service-desc">
+              Cinema lives in the speakers. Custom foley layering, sub-bass risers, atmospheric stems,
+              and broadcast-ready loudness mastering.
+            </p>
+            <ul class="service-list">
+              <li>Layered Foley &amp; Impacts</li>
+              <li>Score Synchronization &amp; Stems</li>
+              <li>LUFS Broadcast Mastering</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Pipeline Marquee -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>DAVINCI RESOLVE STUDIO</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>PREMIERE PRO</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>AFTER EFFECTS</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>BLENDER 3D</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>ACES COLOR PIPELINE</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>SPATIAL SOUND DESIGN</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>DAVINCI RESOLVE STUDIO</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>PREMIERE PRO</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>AFTER EFFECTS</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>BLENDER 3D</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>ACES COLOR PIPELINE</span>
+          <span class="marquee-sep">&diams;</span>
+          <span>SPATIAL SOUND DESIGN</span>
+          <span class="marquee-sep">&diams;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ABOUT / CREATOR PROFILE ======================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-portrait-col reveal-up">
+            <div class="portrait-shell">
+              <div class="portrait-ambient-purple" aria-hidden="true"></div>
+              <div class="portrait-ambient-blue" aria-hidden="true"></div>
+
+              <div class="portrait-frame">
+                <img
+                  src="assets/shivam-profile.webp.jpeg"
+                  alt="Shivam Verma — Video Editor &amp; Creative Storyteller behind SHIVAM VERSE"
+                  class="portrait-img"
+                  loading="lazy"
+                />
+                <div class="portrait-overlay" aria-hidden="true"></div>
+                <div class="portrait-caption">
+                  <span class="portrait-dot"></span>
+                  <span>SHIVAM VERMA // SHIVAM VERSE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content-col reveal-up">
+            <div class="section-eyebrow">
+              <span class="eyebrow-index">04</span>
+              <span class="eyebrow-line"></span>
+              <span class="eyebrow-text">THE CREATOR BEHIND SHIVAM VERSE</span>
+            </div>
+
+            <h2 class="about-heading">
+              HEY, I'M <span class="gradient-highlight">SHIVAM.</span><br />
+              I TURN IDEAS INTO <span class="gradient-highlight">VISUAL STORIES.</span>
+            </h2>
+
+            <div class="about-story">
+              <p class="about-lead">
+                I'm Shivam Verma, a passionate video editor and creative storyteller with around
+                5 years of editing experience.
+              </p>
+
+              <p class="about-body">
+                I've spent years exploring the art of editing, working on gaming content, cinematic
+                videos, YouTube projects and creative brand promotions.
+              </p>
+
+              <p class="about-body">
+                My approach is simple — every video deserves its own identity. I focus on
+                storytelling, smooth transitions, cinematic visuals, colour grading and sound design
+                to turn raw footage into something memorable.
+              </p>
+
+              <p class="about-body">
+                SHIVAM VERSE is my creative space where imagination meets editing.
+              </p>
+            </div>
+
+            <div class="about-signature">
+              <span class="signature-line" aria-hidden="true"></span>
+              <span class="signature-text">CREATED WITH PASSION. EDITED WITH PURPOSE.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CONTACT / LET'S TALK SECTION ======================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal-up">
+          <div class="contact-glow" aria-hidden="true"></div>
+
+          <div class="contact-grid">
+            <div class="contact-left">
+              <div class="section-eyebrow">
+                <span class="eyebrow-index">05</span>
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">START A PRODUCTION</span>
+              </div>
+
+              <h2 class="contact-heading">
+                HAVE A VISION? <br />
+                <span class="gradient-highlight">LET'S CUT IT.</span>
+              </h2>
+
+              <p class="contact-sub">
+                Booking commercial spots, brand films, music videos, and creative retainers for Q1–Q2.
+                Drop your brief and receive a creative treatment within 24 hours.
+              </p>
+
+              <div class="contact-channels" aria-label="Direct contact channels">
+                <a
+                  href="https://www.instagram.com/_shivamverma45/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-channel-card"
+                  aria-label="Visit @_shivamverma45 on Instagram (opens in a new tab)"
+                >
+                  <span class="channel-icon-wrap" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+                      <circle cx="12" cy="12" r="4.2"/>
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </span>
+                  <span class="channel-meta">
+                    <span class="channel-label">INSTAGRAM</span>
+                    <strong class="channel-value">@_shivamverma45</strong>
+                  </span>
+                  <span class="channel-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  href="mailto:shivameditor325@gmail.com"
+                  class="contact-channel-card"
+                  aria-label="Send an email to shivameditor325@gmail.com"
+                >
+                  <span class="channel-icon-wrap" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+                      <path d="M3.5 6.5L12 13L20.5 6.5"/>
+                    </svg>
+                  </span>
+                  <span class="channel-meta">
+                    <span class="channel-label">EMAIL</span>
+                    <strong class="channel-value">shivameditor325@gmail.com</strong>
+                  </span>
+                  <span class="channel-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-right">
+              <!-- Google OAuth Authentication Gate (Shown Before Sign-In) -->
+              <div class="auth-gate-card" id="authGateCard">
+                <div class="auth-gate-badge">
+                  <span class="auth-lock-dot" aria-hidden="true"></span>
+                  <span>GOOGLE VERIFIED ACCESS</span>
+                </div>
+
+                <h3 class="auth-gate-title">Verify Your Identity to Send a Brief</h3>
+                <p class="auth-gate-desc">
+                  To protect inquiries from spam and ensure replies reach you directly, please
+                  continue with your Google account. Your verified name and email are attached
+                  automatically.
+                </p>
+
+                <div class="google-signin-actions">
+                  <button
+                    type="button"
+                    class="btn-google-signin magnetic"
+                    id="googleSignInBtn"
+                  >
+                    <svg class="google-g-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/>
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/>
+                      <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09Z"/>
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                  </button>
+
+                  <div class="gsi-button-wrap" id="gsiButtonWrap"></div>
+                </div>
+
+                <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
+              </div>
+
+              <!-- Verified Contact Form (Shown After Successful Google OAuth) -->
+              <form class="inquiry-form" id="inquiryForm" hidden novalidate>
+                <div class="verified-user-bar" id="verifiedUserBar">
+                  <div class="verified-user-info">
+                    <img
+                      src=""
+                      alt="Verified Google profile avatar"
+                      class="verified-avatar"
+                      id="verifiedAvatar"
+                      referrerpolicy="no-referrer"
+                      hidden
+                    />
+                    <span class="verified-avatar-fallback" id="verifiedAvatarFallback" aria-hidden="true">S</span>
+                    <div class="verified-user-meta">
+                      <span class="verified-pill">VERIFIED GOOGLE ACCOUNT</span>
+                      <strong class="verified-name-display" id="verifiedNameDisplay">—</strong>
+                      <span class="verified-email-display" id="verifiedEmailDisplay">—</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-sign-out" id="googleSignOutBtn">Sign Out</button>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="field-group">
+                    <label for="clientName">Verified Name</label>
+                    <input type="text" id="clientName" name="name" readonly required />
+                  </div>
+                  <div class="field-group">
+                    <label for="clientEmail">Verified Google Email</label>
+                    <input type="email" id="clientEmail" name="email" readonly required />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>Project Scope</label>
+                  <div class="scope-pills" role="group" aria-label="Select project scope">
+                    <button type="button" class="scope-pill active" data-scope="Commercial">Commercial</button>
+                    <button type="button" class="scope-pill" data-scope="Music Video">Music Video</button>
+                    <button type="button" class="scope-pill" data-scope="Brand Film">Brand Film</button>
+                    <button type="button" class="scope-pill" data-scope="Color & VFX">Color &amp; VFX</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="projectBrief">Project Description</label>
+                  <textarea
+                    id="projectBrief"
+                    name="brief"
+                    rows="4"
+                    placeholder="Share your timeline, footage format, reference mood, or campaign goals..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary submit-btn magnetic" id="submitBtn">
+                  <span id="submitBtnText">Send Project Brief</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PAYMENT SECTION ======================== -->
+    <section class="section payment-section" id="payment">
+      <div class="container">
+        <div class="payment-card reveal-up">
+          <div class="payment-ambient-glow" aria-hidden="true"></div>
+
+          <div class="payment-grid">
+            <div class="payment-info-col">
+              <div class="section-eyebrow">
+                <span class="eyebrow-index">06</span>
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">INSTANT UPI CHECKOUT</span>
+              </div>
+
+              <h2 class="payment-heading">
+                BOOKINGS &amp; <span class="gradient-highlight">DIRECT PAY</span>
+              </h2>
+
+              <p class="payment-desc">
+                Ready to lock in your editing slot or settle a project milestone? Scan the official
+                UPI QR code using GPay, PhonePe, Paytm, FamApp, or any UPI app for instant confirmation.
+              </p>
+
+              <div class="payment-highlights">
+                <div class="payment-pill">
+                  <span class="payment-pill-dot"></span>
+                  <span>Zero Gateway Fees</span>
+                </div>
+                <div class="payment-pill">
+                  <span class="payment-pill-dot"></span>
+                  <span>Instant Confirmation</span>
+                </div>
+                <div class="payment-pill">
+                  <span class="payment-pill-dot"></span>
+                  <span>All UPI Apps Supported</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-qr-col">
+              <div class="scan-pay-header">
+                <span class="scan-pulse-dot" aria-hidden="true"></span>
+                <span class="scan-pay-text">SCAN &amp; PAY</span>
+              </div>
+
+              <div class="payment-qr-shell">
+                <div class="payment-qr-aura" aria-hidden="true"></div>
+                <div class="payment-qr-frame">
+                  <img
+                    src="assets/payment-qr.webp.jpg"
+                    alt="Shivam Verma UPI Payment QR Code for shivam325@fam"
+                    class="payment-qr-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <div class="upi-id-box">
+                <span class="upi-label">UPI ID</span>
+                <div class="upi-value-row">
+                  <strong class="upi-id-value" id="upiIdValue">shivam325@fam</strong>
+                  <button
+                    type="button"
+                    class="copy-upi-btn"
+                    id="copyUpiBtn"
+                    aria-label="Copy UPI ID shivam325@fam"
+                  >
+                    <span id="copyUpiText">Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">SHIVAM VERSE</span>
+        <span class="footer-copy">&copy; <span id="footerYear">2026</span> Studio. All rights reserved.</span>
+      </div>
+
+      <div class="footer-contacts" aria-label="Studio contact links">
+        <a
+          href="https://www.instagram.com/_shivamverma45/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-contact-link"
+          aria-label="Instagram @_shivamverma45 (opens in a new tab)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@_shivamverma45</span>
+        </a>
+
+        <a
+          href="mailto:shivameditor325@gmail.com"
+          class="footer-contact-link"
+          aria-label="Email shivameditor325@gmail.com"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+            <path d="M3.5 6.5L12 13L20.5 6.5"/>
+          </svg>
+          <span>shivameditor325@gmail.com</span>
+        </a>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-center">
+          <span class="footer-clock-dot"></span>
+          <span id="studioClock">IST --:--:--</span>
+        </div>
+
+        <a href="#home" class="back-to-top" aria-label="Back to top">
+          <span>TOP</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== PROJECT CASE STUDY MODAL ======================== -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-media-wrap modal-video-stage" id="modalVideoStage">
+        <video
+          id="modalVideo"
+          class="modal-video"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="modal-media-badge" id="modalTimecode">MP4 // STUDIO PLAYER</div>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="modal-toolbar-left">
+          <button type="button" class="modal-tool-btn" id="modalPlayToggle" aria-label="Play or pause video">
+            <span>Play / Pause</span>
+          </button>
+          <button type="button" class="modal-tool-btn active" id="modalSoundToggle" aria-label="Toggle sound">
+            <span id="modalSoundLabel">Sound: ON</span>
+          </button>
+          <div class="speed-group" role="group" aria-label="Playback speed">
+            <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
+            <button type="button" class="speed-btn active" data-speed="1">1x</button>
+            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+          </div>
+        </div>
+        <div class="modal-toolbar-right">
+          <span class="modal-duration-readout" id="modalDurationReadout">00:00 / 00:00</span>
+          <button type="button" class="modal-tool-btn modal-fs-btn" id="modalFullscreenBtn" aria-label="Toggle fullscreen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-eyebrow" id="modalCategory">FEATURED CUT</div>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-summary" id="modalSummary"></p>
+
+        <div class="modal-specs-grid">
+          <div class="modal-spec">
+            <span>FILE</span>
+            <strong id="modalClient">—</strong>
+          </div>
+          <div class="modal-spec">
+            <span>ROLE</span>
+            <strong id="modalRole">—</strong>
+          </div>
+          <div class="modal-spec">
+            <span>FORMAT</span>
+            <strong id="modalDeliverables">—</strong>
+          </div>
+          <div class="modal-spec">
+            <span>SIZE</span>
+            <strong id="modalTools">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
