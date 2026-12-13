@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: shivam-verse
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: VIDEO_2_URL
+        sync: false
+      - key: VIDEO_3_URL
+        sync: false

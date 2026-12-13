@@ -1,2 +1,1 @@
-requests
-python-dotenv
+# SHIVAM VERSE uses Python 3.11+ standard library only (no external packages required)

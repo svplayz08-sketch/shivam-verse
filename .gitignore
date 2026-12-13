@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+# Exclude >100 MB MP4 files from Git (host via GitHub Releases / external CDN and set VIDEO_2_URL / VIDEO_3_URL)
+assets/Shivam Verse 2.mp4
+assets/Shivam Verse 3.mp4

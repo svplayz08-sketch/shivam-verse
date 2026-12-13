@@ -690,6 +690,16 @@ document.documentElement.classList.remove('no-js');
       const cfg = await cfgRes.json();
       googleClientId = cfg.googleClientId || '';
 
+      if (cfg.videoOverrides) {
+        Object.entries(cfg.videoOverrides).forEach(([projKey, url]) => {
+          if (PROJECTS[projKey] && url) {
+            PROJECTS[projKey].videoSrc = url;
+            const thumb = document.querySelector(`.project-card[data-project="${projKey}"] .project-video-thumb`);
+            if (thumb) thumb.src = url;
+          }
+        });
+      }
+
       const savedToken = sessionStorage.getItem(TOKEN_STORAGE_KEY);
       if (savedToken && googleClientId) {
         await verifyTokenWithBackend(savedToken, true);

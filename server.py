@@ -89,6 +89,76 @@ def verify_google_id_token(id_token: str, expected_client_id: str) -> dict:
     }
 
 
+def send_via_resend_https(
+    visitor_name: str,
+    visitor_email: str,
+    project_scope: str,
+    description: str,
+    submitted_at: str,
+    api_key: str,
+) -> None:
+    """Send inquiry notification over HTTPS (port 443) via Resend REST API."""
+    from_addr = os.environ.get("RESEND_FROM", "SHIVAM VERSE <onboarding@resend.dev>").strip()
+    esc_name = html.escape(visitor_name)
+    esc_email = html.escape(visitor_email)
+    esc_scope = html.escape(project_scope)
+    esc_time = html.escape(submitted_at)
+    esc_desc = html.escape(description).replace("\n", "<br>")
+
+    payload = {
+        "from": from_addr,
+        "to": [RECIPIENT_EMAIL],
+        "reply_to": visitor_email,
+        "subject": f"[SHIVAM VERSE] New {project_scope} Inquiry from {visitor_name}",
+        "text": (
+            "New verified project inquiry received on SHIVAM VERSE:\n\n"
+            f"Visitor Name     : {visitor_name}\n"
+            f"Verified Email   : {visitor_email}\n"
+            f"Project Category : {project_scope}\n"
+            f"Submitted At     : {submitted_at}\n\n"
+            "Project Description:\n"
+            "------------------------------------------------------------\n"
+            f"{description}\n"
+            "------------------------------------------------------------\n"
+        ),
+        "html": (
+            '<div style="background:#080808;color:#f5f5f7;font-family:Arial,sans-serif;padding:24px;border-radius:12px;">'
+            '<p style="font-size:12px;letter-spacing:2px;color:#d4af70;margin:0 0 8px;">SHIVAM VERSE // VERIFIED INQUIRY</p>'
+            f'<h2 style="margin:0 0 18px;color:#ffffff;">New {esc_scope} Project Brief</h2>'
+            '<table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:14px;">'
+            f'<tr><td style="padding:6px 0;color:#9a9aa6;width:150px;">Visitor Name</td><td style="padding:6px 0;color:#ffffff;"><strong>{esc_name}</strong></td></tr>'
+            f'<tr><td style="padding:6px 0;color:#9a9aa6;">Verified Email</td><td style="padding:6px 0;color:#c084fc;">{esc_email}</td></tr>'
+            f'<tr><td style="padding:6px 0;color:#9a9aa6;">Project Type</td><td style="padding:6px 0;color:#ffffff;">{esc_scope}</td></tr>'
+            f'<tr><td style="padding:6px 0;color:#9a9aa6;">Submitted At</td><td style="padding:6px 0;color:#ffffff;">{esc_time}</td></tr>'
+            "</table>"
+            '<div style="padding:14px 16px;background:#121218;border:1px solid rgba(192,132,252,0.3);border-radius:8px;line-height:1.6;">'
+            '<div style="font-size:11px;letter-spacing:1.5px;color:#9a9aa6;margin-bottom:6px;">PROJECT DESCRIPTION</div>'
+            f'<div style="color:#f5f5f7;">{esc_desc}</div>'
+            "</div></div>"
+        ),
+    }
+
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "ShivamVerse/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            if resp.status not in (200, 201, 202):
+                raise RuntimeError("Resend HTTPS email delivery failed.")
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Email API error ({exc.code}): {err_body[:180]}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError("Unable to reach Resend HTTPS email service.") from exc
+
+
 def send_inquiry_email(
     visitor_name: str,
     visitor_email: str,
@@ -96,9 +166,21 @@ def send_inquiry_email(
     description: str,
     submitted_at: str,
 ) -> None:
-    """Send verified project inquiry notification via Gmail SMTP."""
-    # Re-read .env so newly saved SMTP credentials take effect immediately
+    """Send verified project inquiry notification via HTTPS (Resend) or Gmail SMTP."""
+    # Re-read .env so newly saved credentials take effect immediately
     load_dotenv(BASE_DIR / ".env", refresh=True)
+
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
+    if resend_key:
+        send_via_resend_https(
+            visitor_name=visitor_name,
+            visitor_email=visitor_email,
+            project_scope=project_scope,
+            description=description,
+            submitted_at=submitted_at,
+            api_key=resend_key,
+        )
+        return
 
     smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
     smtp_port = int((os.environ.get("SMTP_PORT", "465").strip() or "465"))
@@ -190,19 +272,36 @@ class ShivamVerseHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/health":
+            self.send_json(HTTPStatus.OK, {"ok": True})
+            return
+
         if parsed.path == "/api/auth-config":
             load_dotenv(BASE_DIR / ".env", refresh=True)
             client_id = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
+            resend_ready = bool(os.environ.get("RESEND_API_KEY", "").strip())
             smtp_ready = bool(
                 os.environ.get("SMTP_USER", "").strip()
                 and re.sub(r"\s+", "", os.environ.get("SMTP_APP_PASSWORD", ""))
             )
+            video_overrides = {
+                k: os.environ.get(env_k, "").strip()
+                for k, env_k in (
+                    ("shivan-verse-1", "VIDEO_1_URL"),
+                    ("shivam-verse-2", "VIDEO_2_URL"),
+                    ("shivam-verse-3", "VIDEO_3_URL"),
+                )
+                if os.environ.get(env_k, "").strip()
+            }
             self.send_json(
                 HTTPStatus.OK,
                 {
                     "googleClientId": client_id,
                     "oauthConfigured": bool(client_id),
+                    "emailConfigured": resend_ready or smtp_ready,
+                    "httpsEmailConfigured": resend_ready,
                     "smtpConfigured": smtp_ready,
+                    "videoOverrides": video_overrides,
                 },
             )
             return
@@ -333,15 +432,18 @@ class ShivamVerseHandler(BaseHTTPRequestHandler):
                 self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
                 self.send_header("Content-Length", str(chunk_len))
                 self.end_headers()
-                with target.open("rb") as fh:
-                    fh.seek(start)
-                    remaining = chunk_len
-                    while remaining > 0:
-                        buf = fh.read(min(65536, remaining))
-                        if not buf:
-                            break
-                        self.wfile.write(buf)
-                        remaining -= len(buf)
+                try:
+                    with target.open("rb") as fh:
+                        fh.seek(start)
+                        remaining = chunk_len
+                        while remaining > 0:
+                            buf = fh.read(min(65536, remaining))
+                            if not buf:
+                                break
+                            self.wfile.write(buf)
+                            remaining -= len(buf)
+                except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+                    pass
                 return
 
         self.send_response(HTTPStatus.OK)
@@ -349,19 +451,23 @@ class ShivamVerseHandler(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(file_size))
         self.end_headers()
-        with target.open("rb") as fh:
-            while True:
-                buf = fh.read(65536)
-                if not buf:
-                    break
-                self.wfile.write(buf)
+        try:
+            with target.open("rb") as fh:
+                while True:
+                    buf = fh.read(65536)
+                    if not buf:
+                        break
+                    self.wfile.write(buf)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            pass
 
 
 def main() -> None:
     load_dotenv(BASE_DIR / ".env")
+    host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"
     port = int(os.environ.get("PORT", "5500"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), ShivamVerseHandler)
-    print(f"SHIVAM VERSE server listening on http://localhost:{port}")
+    server = ThreadingHTTPServer((host, port), ShivamVerseHandler)
+    print(f"SHIVAM VERSE server listening on http://{host}:{port}")
     server.serve_forever()
 
 
